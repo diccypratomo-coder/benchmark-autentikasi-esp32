@@ -1,0 +1,24 @@
+# Konfigurasi eksperimen -- mengikuti Tabel 2.7 proposal (identifier skema konsisten)
+schemes: [hmac_auth, x25519_ka, x25519_anon]
+
+identities:
+  id_d: "ESP32-01"      # tepat 8 byte (ASCII)
+  id_s: "SRV-0001"      # tepat 8 byte (ASCII)
+
+# PSK 256-bit (hex). HANYA untuk simulasi; jangan dipakai di sistem nyata.
+psk_hex: "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+
+benchmark:
+  repetitions: 1000     # proposal: 1.000 handshake per skema
+  warmup: 50            # warm-up tidak dicatat
+  heap_repetitions: 50  # pengukuran heap (tracemalloc) dilakukan terpisah agar tidak mengganggu timing
+  seed: 2026            # hanya untuk urutan acak antar-skema, bukan untuk nonce (nonce = CSPRNG)
+  session_messages: [1, 10, 100]   # jumlah paket data per sesi untuk analisis overhead teramortisasi
+
+security:
+  trials: 200           # percobaan per skenario per skema
+  seed: 2026
+
+analysis:
+  alpha: 0.05
+  bootstrap_resamples: 2000

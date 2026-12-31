@@ -1,0 +1,31 @@
+scheme,scenario,description,trials,invalid,attack_successes,attack_success_rate,outcome,detected_at
+hmac_auth,control,Kontrol: handshake normal lewat proxy (harus selalu sukses),200,0,200,1.0,Normal,none:200
+hmac_auth,replay_handshake,Memutar ulang M1 / M3 lama ke server,200,0,0,0.0,Lolos,handshake:200
+hmac_auth,replay_m2,Memutar ulang M2 lama ke ESP32,200,0,0,0.0,Lolos,handshake:200
+hmac_auth,replay_data,Memutar ulang paket data,200,0,0,0.0,Lolos,data:200
+hmac_auth,tampering_handshake,Flip 1 bit pada pesan handshake,200,0,0,0.0,Lolos,handshake:200
+hmac_auth,tampering_data,Flip 1 bit pada paket data,200,0,0,0.0,Lolos,data:200
+hmac_auth,mitm,Penyerang aktif di tengah tanpa PSK,200,0,0,0.0,Lolos,handshake:200
+hmac_auth,impersonation,Menyamar tanpa PSK (device / server),200,0,0,0.0,Lolos,handshake:200
+hmac_auth,key_compromise_impersonation,PSK bocor: penyerang menyamar,200,0,200,1.0,Rentan,none:200
+hmac_auth,forward_secrecy,PSK bocor: menurunkan K_s sesi yang sudah direkam,200,0,200,1.0,Rentan,none:200
+x25519_ka,control,Kontrol: handshake normal lewat proxy (harus selalu sukses),200,0,200,1.0,Normal,none:200
+x25519_ka,replay_handshake,Memutar ulang M1 / M3 lama ke server,200,0,0,0.0,Lolos,handshake:200
+x25519_ka,replay_m2,Memutar ulang M2 lama ke ESP32,200,0,0,0.0,Lolos,handshake:200
+x25519_ka,replay_data,Memutar ulang paket data,200,0,0,0.0,Lolos,data:200
+x25519_ka,tampering_handshake,Flip 1 bit pada pesan handshake,200,0,0,0.0,Lolos,handshake:200
+x25519_ka,tampering_data,Flip 1 bit pada paket data,200,0,0,0.0,Lolos,data:200
+x25519_ka,mitm,Penyerang aktif di tengah tanpa PSK,200,0,0,0.0,Lolos,handshake:200
+x25519_ka,impersonation,Menyamar tanpa PSK (device / server),200,0,0,0.0,Lolos,handshake:200
+x25519_ka,key_compromise_impersonation,PSK bocor: penyerang menyamar,200,0,200,1.0,Rentan,none:200
+x25519_ka,forward_secrecy,PSK bocor: menurunkan K_s sesi yang sudah direkam,200,0,0,0.0,Lolos,key_derivation:200
+x25519_anon,control,Kontrol: handshake normal lewat proxy (harus selalu sukses),200,0,200,1.0,Normal,none:200
+x25519_anon,replay_handshake,Memutar ulang M1 / M3 lama ke server,200,0,0,0.0,Lolos,handshake:200
+x25519_anon,replay_m2,Memutar ulang M2 lama ke ESP32,200,0,0,0.0,Lolos,handshake:200
+x25519_anon,replay_data,Memutar ulang paket data,200,0,0,0.0,Lolos,data:200
+x25519_anon,tampering_handshake,Flip 1 bit pada pesan handshake,200,0,0,0.0,Lolos,data:175;handshake:25
+x25519_anon,tampering_data,Flip 1 bit pada paket data,200,0,0,0.0,Lolos,data:200
+x25519_anon,mitm,Penyerang aktif di tengah tanpa PSK,200,0,200,1.0,Rentan,none:200
+x25519_anon,impersonation,Menyamar tanpa PSK (device / server),200,0,200,1.0,Rentan,none:200
+x25519_anon,key_compromise_impersonation,PSK bocor: penyerang menyamar,200,0,200,1.0,Rentan,none:200
+x25519_anon,forward_secrecy,PSK bocor: menurunkan K_s sesi yang sudah direkam,200,0,0,0.0,Lolos,key_derivation:200

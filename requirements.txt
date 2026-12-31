@@ -1,0 +1,9 @@
+cryptography
+pandas
+numpy
+scipy
+matplotlib
+pyyaml
+pytest
+streamlit
+pillow
